@@ -1,68 +1,144 @@
-import React from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
-export default function Header({ activePage = "home" }) {
-  const navigate = useNavigate();
+export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
-  // Fungsi untuk scroll halus ke section (#tentang / #kontak)
-  const scrollToSection = (id) => {
-    // Jika posisi sedang tidak di Home, pindah ke Home dulu baru scroll
+  const handleSectionNav = (sectionId) => {
+    setMenuOpen(false);
     if (location.pathname !== "/") {
       navigate("/");
       setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element) element.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+        document
+          .getElementById(sectionId)
+          ?.scrollIntoView({ behavior: "smooth" });
+      }, 150);
     } else {
-      // Jika sudah di Home, langsung scroll ke id section
-      const element = document.getElementById(id);
-      if (element) element.scrollIntoView({ behavior: "smooth" });
+      document
+        .getElementById(sectionId)
+        ?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#472F15]/90 backdrop-blur-md border-b border-neutral-800 text-white">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-40 w-full border-b border-amber-500/20 bg-neutral-950/80 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between">
+        {/* Brand / Logo HR */}
         <Link
           to="/"
-          className="flex items-center gap-2 font-black text-xl tracking-wider text-amber-400"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="flex items-center gap-3 group"
         >
-          <span className="bg-amber-400 text-black px-2 py-0.5 rounded text-sm font-mono">
-            DHRD
-          </span>
-          <span>Porto.</span>
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 p-[1.5px] shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+            <div className="w-full h-full rounded-[10px] bg-neutral-950 flex items-center justify-center font-extrabold text-sm sm:text-base tracking-tighter text-amber-400">
+              HR
+            </div>
+          </div>
+          <div className="flex flex-col">
+            <span className="font-bold text-base sm:text-lg tracking-tight text-white leading-none">
+              Haris<span className="text-amber-400">.dev</span>
+            </span>
+            <span className="text-[10px] uppercase tracking-widest text-neutral-400 mt-0.5">
+              Portfolio
+            </span>
+          </div>
         </Link>
 
-        <nav className="flex items-center gap-6 font-medium text-sm text-amber-400">
-          <Link
-            to="/"
-            className={`hover:text-white transition ${activePage === "home" ? "text-white font-semibold" : ""}`}
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+          <button
+            onClick={() => handleSectionNav("hero")}
+            className="text-neutral-300 hover:text-amber-400 transition-colors cursor-pointer"
           >
             Home
-          </Link>
+          </button>
           <Link
             to="/projects"
-            className={`hover:text-white transition ${activePage === "projects" ? "text-white font-semibold" : ""}`}
+            className={`transition-colors ${
+              location.pathname === "/projects"
+                ? "text-amber-400 font-semibold"
+                : "text-neutral-300 hover:text-amber-400"
+            }`}
           >
             Proyek
           </Link>
           <button
-            type="button"
-            onClick={() => scrollToSection("tentang")}
-            className="hover:text-white transition cursor-pointer bg-transparent border-0 font-medium"
+            onClick={() => handleSectionNav("about")}
+            className="text-neutral-300 hover:text-amber-400 transition-colors cursor-pointer"
           >
             Tentang
           </button>
           <button
-            type="button"
-            onClick={() => scrollToSection("kontak")}
-            className="hover:text-white transition cursor-pointer bg-transparent border-0 font-medium"
+            onClick={() => handleSectionNav("contact")}
+            className="px-4 py-2 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 hover:bg-amber-500 hover:text-neutral-950 font-semibold transition-all cursor-pointer"
           >
             Kontak
           </button>
         </nav>
+
+        {/* Mobile Hamburger Button */}
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle Menu"
+          className="md:hidden p-2 rounded-lg border border-amber-500/30 text-amber-400 hover:bg-amber-500/10"
+        >
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            {menuOpen ? (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            ) : (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            )}
+          </svg>
+        </button>
       </div>
+
+      {/* Mobile Dropdown Menu */}
+      {menuOpen && (
+        <div className="md:hidden border-t border-amber-500/20 bg-neutral-950/95 backdrop-blur-lg px-4 py-4 flex flex-col gap-3">
+          <button
+            onClick={() => handleSectionNav("hero")}
+            className="text-left py-2 px-3 rounded-lg text-neutral-200 hover:bg-amber-500/10 hover:text-amber-400"
+          >
+            Home
+          </button>
+          <Link
+            to="/projects"
+            onClick={() => setMenuOpen(false)}
+            className="py-2 px-3 rounded-lg text-neutral-200 hover:bg-amber-500/10 hover:text-amber-400"
+          >
+            Proyek
+          </Link>
+          <button
+            onClick={() => handleSectionNav("about")}
+            className="text-left py-2 px-3 rounded-lg text-neutral-200 hover:bg-amber-500/10 hover:text-amber-400"
+          >
+            Tentang
+          </button>
+          <button
+            onClick={() => handleSectionNav("contact")}
+            className="text-left py-2 px-3 rounded-lg bg-amber-500 text-neutral-950 font-semibold"
+          >
+            Kontak
+          </button>
+        </div>
+      )}
     </header>
   );
 }

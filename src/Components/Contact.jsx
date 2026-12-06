@@ -1,59 +1,84 @@
-import React from "react";
+import React, { useState } from "react";
 
-export default function Contact() {
-  // Array data kontak beserta jalur gambar default & hover
-  const contactLinks = [
-    {
-      name: "Email",
-      href: "https://mail.google.com/mail/?view=cm&fs=1&to=harizriza30@gmail.com",
-      imgDefault: "/assets/Btn-Normal-Email.png",
-      imgHover: "/assets/Btn-Hover-Email.png",
-    },
-    {
-      name: "GitHub",
-      href: "https://github.com/Nifaxha",
-      imgDefault: "/assets/Btn-Normal-Github.png",
-      imgHover: "/assets/Btn-Hover-Github.png",
-    },
-  ];
+export default function Contact({ profile }) {
+  const [hoveredBtn, setHoveredBtn] = useState(null);
+
+  const kontakList = profile.kontak || [];
+
+  // Pemetaan aset tombol gambar kustom sesuai label kontak
+  const getButtonAsset = (label = "", isHover = false) => {
+    const lower = label.toLowerCase();
+    const state = isHover ? "Hover" : "Normal";
+    if (lower.includes("email") || lower.includes("mail")) {
+      return `/assets/Btn-${state}-Email.png`;
+    }
+    if (lower.includes("github")) {
+      return `/assets/Btn-${state}-Github.png`;
+    }
+    if (lower.includes("itch")) {
+      return `/assets/Btn-${state}-Itch.io.png`;
+    }
+    return null;
+  };
 
   return (
     <section
-      id="kontak"
-      className="max-w-[1440px] mx-auto px-6 sm:px-10 py-16 border-t border-white scroll-mt-20"
+      id="contact"
+      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-24"
     >
-      <h2 className="text-3xl md:text-4xl font-black text-orange-400 mb-4 tracking-tight">
-        Kontak
-      </h2>
-      <p className="text-white text-sm md:text-base mb-8">
-        Punya proyek atau lowongan? Kirim pesan melalui salah satu kanal ini:
-      </p>
+      <div className="rounded-[28px] bg-gradient-to-br from-neutral-900/95 via-neutral-900/90 to-[#2B1B0E]/90 border border-amber-500/30 p-8 sm:p-12 text-center shadow-2xl space-y-6">
+        <p className="text-xs font-mono uppercase tracking-widest text-amber-400">
+          Mari Terhubung
+        </p>
+        <h2 className="text-2xl sm:text-4xl font-extrabold text-white max-w-xl mx-auto leading-tight">
+          Tertarik Berkolaborasi atau Diskusi Proyek?
+        </h2>
+        <p className="text-sm sm:text-base text-neutral-300 max-w-lg mx-auto">
+          Saya terbuka untuk kesempatan magang (*Game Programmer / Web
+          Developer*), proyek freelance, maupun diskusi seputar pengembangan
+          game dan web.
+        </p>
 
-      {/* Container Tombol Kontak Gambar */}
-      <div className="flex flex-wrap gap-6 items-center">
-        {contactLinks.map((item) => (
-          <a
-            key={item.name}
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-block transition-transform duration-300 hover:-translate-y-1 active:translate-y-0"
-          >
-            {/* Gambar 1: Kondisi Normal (Before Hover) */}
-            <img
-              src={item.imgDefault}
-              alt={item.name}
-              className="h-16 w-auto object-contain transition-opacity duration-300 ease-in-out group-hover:opacity-0"
-            />
+        {/* Tombol Kontak (Otomatis memakai gambar tombol kustom jika tersedia) */}
+        <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+          {kontakList.map((item, idx) => {
+            const label = item.label || item.nama || "Kontak";
+            const url = item.url || item.link || "#";
+            const imgSrc = getButtonAsset(label, hoveredBtn === idx);
 
-            {/* Gambar 2: Kondisi Hover (Ditumpuk di atasnya dengan absolute) */}
-            <img
-              src={item.imgHover}
-              alt={`${item.name} Hover`}
-              className="absolute inset-0 h-16 w-auto object-contain opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100"
-            />
-          </a>
-        ))}
+            if (imgSrc) {
+              return (
+                <a
+                  key={idx}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => setHoveredBtn(idx)}
+                  onMouseLeave={() => setHoveredBtn(null)}
+                  className="transition-transform hover:scale-105 active:scale-95"
+                >
+                  <img
+                    src={imgSrc}
+                    alt={label}
+                    className="h-12 sm:h-14 md:h-16 w-auto object-contain"
+                  />
+                </a>
+              );
+            }
+
+            return (
+              <a
+                key={idx}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-sm transition-all"
+              >
+                {label}
+              </a>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
