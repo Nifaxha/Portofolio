@@ -34,8 +34,8 @@ export default function Contact({ profile }) {
           Tertarik Berkolaborasi atau Diskusi Proyek?
         </h2>
         <p className="text-sm sm:text-base text-neutral-300 max-w-lg mx-auto">
-          Saya terbuka untuk kesempatan magang (*Game Programmer / Web
-          Developer*), proyek freelance, maupun diskusi seputar pengembangan
+          Saya terbuka untuk kesempatan magang <br></br>( Game Programmer / Web
+          Developer ), proyek freelance, maupun diskusi seputar pengembangan
           game dan web.
         </p>
 
