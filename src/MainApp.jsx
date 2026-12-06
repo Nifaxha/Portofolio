@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Header from "./Components/Header";
 import Hero from "./Components/Hero";
 import HomeProjects from "./Components/HomeProjects";
 import About from "./Components/About";
@@ -17,22 +16,18 @@ export default function MainApp({ portfolio }) {
       className="min-h-screen w-full bg-neutral-950 bg-cover bg-center bg-no-repeat bg-scroll md:bg-fixed text-neutral-100 font-sans relative selection:bg-amber-500 selection:text-neutral-950"
       style={{ backgroundImage: "url('/assets/home-bg.png')" }}
     >
-      {/* Overlay gelap tipis agar teks selalu kontras & mudah dibaca */}
       <div className="fixed inset-0 bg-gradient-to-b from-neutral-950/75 via-neutral-950/65 to-neutral-950/85 pointer-events-none z-0" />
 
       <div className="relative z-10 flex flex-col min-h-screen">
-        <Header />
+        {/* <Header /> sudah dihapus dari sini */}
 
         <main className="flex-grow">
           <Hero profile={profile} />
-
           <HomeProjects
             projects={projects}
             onSelectProject={(project) => setSelectedProject(project)}
           />
-
           <About profile={profile} />
-
           <Contact profile={profile} />
         </main>
 
@@ -47,7 +42,6 @@ export default function MainApp({ portfolio }) {
         </footer>
       </div>
 
-      {/* Modal Detail Proyek saat kartu di Home diklik */}
       {selectedProject && (
         <ProjectDialog
           project={selectedProject}

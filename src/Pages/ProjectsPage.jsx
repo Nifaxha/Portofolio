@@ -1,5 +1,4 @@
 import React, { useState, useRef } from "react";
-import Header from "../Components/Header";
 import { portofolioData } from "../data/portofolioData";
 
 function AssetActionButton({ href, normalSrc, hoverSrc, label }) {
@@ -83,8 +82,6 @@ export default function ProjectsPage({ portofolio, portfolio }) {
       <div className="fixed inset-0 bg-gradient-to-b from-neutral-950/80 via-neutral-950/70 to-neutral-950/90 pointer-events-none z-0" />
 
       <div className="relative z-10 flex flex-col min-h-screen">
-        <Header />
-
         <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-16 sm:pt-12 sm:pb-24">
           {/* Header Halaman */}
           <div className="mb-8 sm:mb-10">
